@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -29,9 +30,9 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased text-zinc-900 dark:text-zinc-100 bg-white dark:bg-zinc-950 min-h-screen flex flex-col`}
       >
         <header className="border-b border-zinc-200/70 dark:border-zinc-800/70 sticky top-0 bg-white/80 dark:bg-zinc-950/70 backdrop-blur z-40">
-          <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
-            <a href="/" className="font-semibold tracking-tight">Sami Aburaed</a>
-            <nav className="hidden sm:flex items-center gap-6 text-sm">
+          <div className="mx-auto max-w-6xl px-4 py-3 flex flex-wrap gap-2 items-center justify-between">
+            <Link href="/" className="font-semibold tracking-tight">Sami Aburaed</Link>
+            <nav className="flex flex-wrap items-center gap-3 sm:gap-6 text-sm">
               <a className="hover:text-blue-600 dark:hover:text-blue-400" href="#projects">Projects</a>
               <a className="hover:text-blue-600 dark:hover:text-blue-400" href="#skills">Skills</a>
               <a className="hover:text-blue-600 dark:hover:text-blue-400" href="#contact">Contact</a>
