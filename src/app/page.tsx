@@ -33,31 +33,28 @@ export default function Home() {
       </section>
 
       {/* Projects */}
-      <section id="projects" className="space-y-6">
+      <section id="projects" className="scroll-mt-32 space-y-6">
         <h2 className="text-2xl font-semibold tracking-tight">Highlighted Projects</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[1,2,3].map((i) => (
-            <article key={i} className="rounded-xl border p-5 hover:shadow-sm transition">
-              <h3 className="font-medium">Project {i}</h3>
-              <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
-                Brief description of what this project does and the impact it had. Add a link to the repo or live demo.
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2 text-xs">
-                <span className="rounded-full bg-zinc-100 dark:bg-zinc-900 px-2 py-1">React</span>
-                <span className="rounded-full bg-zinc-100 dark:bg-zinc-900 px-2 py-1">TypeScript</span>
-                <span className="rounded-full bg-zinc-100 dark:bg-zinc-900 px-2 py-1">Tailwind</span>
+          {[
+            { name: 'PATHY', repo: 'pathy', description: 'Record a hike, reopen a saved trail offline and follow the route on Android.', stack: ['Kotlin', 'Mapbox'] },
+            { name: 'TaskFlow', repo: 'taskflow-kanban', description: 'Move tasks between columns and keep your board in the browser without an account.', stack: ['React', 'Vite'] },
+            { name: 'Turs', repo: 'turs-maintenance-tracker', description: 'Track downtime and spare parts, then build a shift handover in Arabic or English.', stack: ['TypeScript', 'PostgreSQL'] },
+          ].map(({ name, repo, description, stack }) => (
+            <article key={repo} className="rounded-xl border p-5 flex flex-col gap-3">
+              <h3 className="font-medium">{name}</h3>
+              <p className="text-sm text-zinc-600 dark:text-zinc-300">{description}</p>
+              <div className="mt-auto flex flex-wrap gap-2 text-xs">
+                {stack.map(tag => <span key={tag} className="rounded-full bg-zinc-100 dark:bg-zinc-900 px-2 py-1">{tag}</span>)}
               </div>
-              <div className="mt-4 flex gap-3">
-                <a href="#" className="text-sm text-blue-600 hover:underline">Live</a>
-                <a href="#" className="text-sm text-blue-600 hover:underline">Code</a>
-              </div>
+              <a href={`https://github.com/sami1507/${repo}`} className="py-2 text-sm text-blue-700 dark:text-blue-300 hover:underline">View {name} on GitHub</a>
             </article>
           ))}
         </div>
       </section>
 
       {/* Skills */}
-      <section id="skills" className="space-y-4">
+      <section id="skills" className="scroll-mt-32 space-y-4">
         <h2 className="text-2xl font-semibold tracking-tight">Skills</h2>
         <div className="flex flex-wrap gap-2">
           {[
@@ -75,7 +72,7 @@ export default function Home() {
       </section>
 
       {/* Contact */}
-      <section id="contact" className="space-y-4">
+      <section id="contact" className="scroll-mt-32 space-y-4">
         <h2 className="text-2xl font-semibold tracking-tight">Contact</h2>
         <p className="text-zinc-600 dark:text-zinc-300 max-w-prose">
           I’m actively looking for opportunities. If you think I could be a good fit, reach out and I’ll respond quickly.
@@ -83,7 +80,7 @@ export default function Home() {
         <div className="flex flex-wrap gap-3">
           <a href="mailto:samiaburaed42@gmail.com" className="inline-flex items-center gap-2 rounded-md bg-blue-600 text-white px-4 py-2 hover:bg-blue-700">Email</a>
           <a href="https://github.com/sami1507" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-md border px-4 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-900">GitHub</a>
-          <a href="https://www.linkedin.com/in/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-md border px-4 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-900">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/sami-abu-raaed-89277b307/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-md border px-4 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-900">LinkedIn</a>
         </div>
       </section>
     </div>
